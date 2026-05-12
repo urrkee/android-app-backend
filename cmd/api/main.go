@@ -37,7 +37,7 @@ func main() {
 
 	log.Printf("starting HTTP server on %v", os.Getenv("LOCAL_HOST"))
 
-	if err := r.Run("%v", os.Getenv("LOCAL_HOST")); err != nil {
+	if err := r.Run(os.Getenv("LOCAL_HOST")); err != nil {
 		log.Fatalf("failed to start HTTP server: %v", err)
 	}
 }
