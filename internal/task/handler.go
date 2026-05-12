@@ -28,6 +28,7 @@ func (h *Handler) RegisterRoutes(router gin.IRouter) {
 	tasks.GET("/:id", h.GetTask)
 	tasks.PUT("/:id", h.UpdateTask)
 	tasks.DELETE("/:id", h.DeleteTask)
+	tasks.PUT("/:id/status", h.UpdateTaskStatus)
 }
 
 func (h *Handler) CreateTask(c *gin.Context) {
@@ -199,6 +200,39 @@ func authenticatedUserID(c *gin.Context) (int, bool) {
 	}
 
 	return userID, true
+}
+
+func (h *Handler) UpdateTaskStatus(c *gin.Context) {
+	var req UpdateTaskStatusDTO
+	userID, ok := authenticatedUserID(c)
+	if !ok {
+		return
+	}
+	taskID, ok := taskIDFromPath(c)
+	if !ok {
+		return
+	}
+
+	err := c.ShouldBindBodyWithJSON(&req)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "bad request"})
+		return
+	}
+	updatedTaskID, err := h.service.UpdateTaskCompleted(taskID, userID, &req)
+	if err != nil {
+		switch {
+		case errors.Is(err, ErrInvalidInput):
+			c.JSON(http.StatusBadRequest, gin.H{"error": "invalid task payload"})
+		case errors.Is(err, ErrTaskNotFound):
+			c.JSON(http.StatusNotFound, gin.H{"error": "task not found"})
+		default:
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "could not update task"})
+		}
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"task_id": updatedTaskID})
+
 }
 
 func taskIDFromPath(c *gin.Context) (int, bool) {

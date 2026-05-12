@@ -23,3 +23,7 @@ type UpdateTaskRequestDTO struct {
 	Text      string `json:"text"`
 	Completed bool   `json:"completed"`
 }
+
+type UpdateTaskStatusDTO struct {
+	Completed bool `json:"completed"`
+}
