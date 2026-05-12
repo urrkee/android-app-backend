@@ -112,3 +112,18 @@ func (r *Repository) UpdateTask(taskID int, task *UpdateTaskRequestDTO, userID i
 
 	return updatedID, nil
 }
+
+func (r *Repository) UpdateTaskCompleted(taskID int, userID int, status *UpdateTaskStatusDTO) (int, error) {
+	query := `
+		UPDATE tasks SET completed = $1 WHERE id =$2 AND user_id = $3 RETURNING id
+	`
+	var updatedID int
+	err := r.db.QueryRow(query, status.Completed, taskID, userID).Scan(&updatedID)
+	if err != nil {
+		if err == sql.ErrNoRows {
+			return 0, ErrTaskNotFound
+		}
+		return 0, err
+	}
+	return updatedID, nil
+}
