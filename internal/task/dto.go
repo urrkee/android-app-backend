@@ -19,6 +19,7 @@ type CreateTaskDTO struct {
 }
 
 type UpdateTaskRequestDTO struct {
-	Title string `json:"title"`
-	Text  string `json:"text"`
+	Title     string `json:"title"`
+	Text      string `json:"text"`
+	Completed bool   `json:"completed"`
 }

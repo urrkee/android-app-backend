@@ -3,4 +3,5 @@ CREATE TABLE tasks (
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     title TEXT NOT NULL,
     text TEXT NOT NULL
+    completed BOOLEAN NOT NULL DEFAULT FALSE;
 );
