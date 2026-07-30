@@ -1,9 +1,10 @@
 package task
 
 type GetTaskResponseDTO struct {
-	ID    int    `json:"id"`
-	Title string `json:"title"`
-	Text  string `json:"text"`
+	ID        int    `json:"id"`
+	Title     string `json:"title"`
+	Text      string `json:"text"`
+	Completed bool   `json:"completed"`
 }
 
 type GetTasksResponseDTO struct {

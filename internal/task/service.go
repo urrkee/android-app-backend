@@ -64,15 +64,3 @@ func (s *Service) UpdateTask(taskID int, task *UpdateTaskRequestDTO, userID int)
 
 	return id, nil
 }
-
-func (s *Service) UpdateTaskCompleted(taskID int, userID int, status *UpdateTaskStatusDTO) (int, error) {
-	if userID <= 0 || taskID <= 0 || status == nil {
-		return 0, ErrInvalidInput
-	}
-
-	id, err := s.repo.UpdateTaskCompleted(taskID, userID, status)
-	if err != nil {
-		return 0, err
-	}
-	return id, nil
-}
